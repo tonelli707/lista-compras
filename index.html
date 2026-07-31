@@ -1,0 +1,56 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#145A32">
+  <title>Lista de Compras Assaí</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>🛒 Lista de Compras Assaí</h1>
+  <small>Funciona offline e salva os dados no aparelho</small>
+</header>
+<main>
+  <section class="dashboard">
+    <div class="card"><span>Orçamento</span><strong id="budget"></strong></div>
+    <div class="card"><span>Valor previsto</span><strong id="expected"></strong></div>
+    <div class="card"><span>Total pago</span><strong id="paid"></strong></div>
+    <div class="card"><span>Saldo</span><strong id="balance"></strong></div>
+  </section>
+  <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+
+  <div class="toolbar">
+    <button id="budgetBtn" class="primary">Alterar orçamento</button>
+    <button id="resetBtn" class="secondary">Nova compra</button>
+    <button id="restoreBtn" class="secondary">Restaurar lista</button>
+    <button id="exportBtn" class="secondary">Exportar backup</button>
+    <label class="secondary" style="padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer">
+      Importar backup
+      <input id="importInput" type="file" accept=".json" hidden>
+    </label>
+  </div>
+
+  <section class="card">
+    <h2 style="margin-top:0">Adicionar item</h2>
+    <form id="addForm" class="add-form">
+      <input name="name" required placeholder="Nome do item">
+      <input name="category" required placeholder="Categoria">
+      <input name="qty" type="number" min="0" step="0.1" value="1" placeholder="Qtd.">
+      <select name="unit"><option>un</option><option>kg</option><option>pct</option><option>L</option></select>
+      <input name="expected" type="number" min="0" step="0.01" placeholder="Previsto">
+      <button class="primary" type="submit">Adicionar</button>
+    </form>
+  </section>
+
+  <div id="list"></div>
+</main>
+<footer>Dados salvos localmente no navegador.</footer>
+<script src="app.js"></script>
+</body>
+</html>
