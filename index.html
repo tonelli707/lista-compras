@@ -1,56 +1,72 @@
-
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#145A32">
-  <title>Lista de Compras Assaí</title>
+  <meta name="theme-color" content="#176b52">
+  <meta name="description" content="Lista de compras offline com controle de orçamento.">
   <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <style>@media (min-width:851px){.item{grid-template-columns:34px minmax(150px,1.5fr) repeat(5,minmax(100px,.7fr)) 36px}}</style>
+  <title>Minha Compra</title>
 </head>
 <body>
-<header>
-  <h1>🛒 Lista de Compras Assaí</h1>
-  <small>Funciona offline e salva os dados no aparelho</small>
-</header>
-<main>
-  <section class="dashboard">
-    <div class="card"><span>Orçamento</span><strong id="budget"></strong></div>
-    <div class="card"><span>Valor previsto</span><strong id="expected"></strong></div>
-    <div class="card"><span>Total pago</span><strong id="paid"></strong></div>
-    <div class="card"><span>Saldo</span><strong id="balance"></strong></div>
-  </section>
-  <div class="progress-wrap"><div id="progress" class="progress"></div></div>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">LISTA OFFLINE</p>
+      <h1>Minha Compra</h1>
+      <p class="subtitle">Preço certo, orçamento sob controle.</p>
+    </div>
+    <button id="installBtn" class="ghost hidden">Instalar app</button>
+  </header>
 
-  <div class="toolbar">
-    <button id="budgetBtn" class="primary">Alterar orçamento</button>
-    <button id="resetBtn" class="secondary">Nova compra</button>
-    <button id="restoreBtn" class="secondary">Restaurar lista</button>
-    <button id="exportBtn" class="secondary">Exportar backup</button>
-    <label class="secondary" style="padding:10px 12px;border-radius:10px;font-weight:700;cursor:pointer">
-      Importar backup
-      <input id="importInput" type="file" accept=".json" hidden>
-    </label>
-  </div>
+  <main>
+    <section class="summary" aria-label="Resumo da compra">
+      <label class="metric budget"><span>Orçamento</span><span class="money-input"><small>R$</small><input id="budget" inputmode="decimal" aria-label="Orçamento" value="600,00"></span></label>
+      <div class="metric"><span>Valor previsto</span><strong id="estimated">R$ 0,00</strong></div>
+      <div class="metric paid"><span>Total pago</span><strong id="paid">R$ 0,00</strong></div>
+      <div class="metric balance"><span>Saldo</span><strong id="balance">R$ 0,00</strong></div>
+      <div class="progress-wrap"><div class="progress-label"><span>Uso do orçamento</span><strong id="progressText">0%</strong></div><div class="progress"><i id="progressBar"></i></div></div>
+    </section>
 
-  <section class="card">
-    <h2 style="margin-top:0">Adicionar item</h2>
-    <form id="addForm" class="add-form">
-      <input name="name" required placeholder="Nome do item">
-      <input name="category" required placeholder="Categoria">
-      <input name="qty" type="number" min="0" step="0.1" value="1" placeholder="Qtd.">
-      <select name="unit"><option>un</option><option>kg</option><option>pct</option><option>L</option></select>
-      <input name="expected" type="number" min="0" step="0.01" placeholder="Previsto">
-      <button class="primary" type="submit">Adicionar</button>
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Buscar item..." aria-label="Buscar item">
+      <button id="addBtn" class="primary">＋ Adicionar item</button>
+    </section>
+
+    <section id="list" aria-live="polite"></section>
+
+    <section class="data-panel">
+      <h2>Lista e segurança</h2>
+      <p>Importe uma lista nova em JSON ou CSV. O backup completo continua disponível separadamente.</p>
+      <div class="actions">
+        <label class="button primary">Importar nova lista<input id="listImport" type="file" accept=".json,.csv,text/csv,application/json" hidden></label>
+        <button id="sampleBtn">Baixar modelo CSV</button>
+        <button id="backupBtn">Salvar backup</button>
+        <label class="button">Restaurar backup<input id="backupImport" type="file" accept=".json,application/json" hidden></label>
+        <button id="newMonthBtn" class="danger-text">Nova compra</button>
+        <button id="restoreBtn">Restaurar lista padrão</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="itemDialog">
+    <form id="itemForm" method="dialog">
+      <div class="dialog-head"><h2>Novo item</h2><button type="button" id="closeDialog" aria-label="Fechar">×</button></div>
+      <label>Produto<input name="name" required></label>
+      <label>Categoria<input name="category" list="categories" required></label>
+      <datalist id="categories"></datalist>
+      <label>Tipo de compra<select name="type"><option value="unit">Por unidade</option><option value="weight">Por peso</option></select></label>
+      <label>Quantidade prevista<input name="quantity" type="number" min="0" step="0.01" value="1" required></label>
+      <label>Preço previsto total (R$)<input name="estimated" inputmode="decimal" value="0,00"></label>
+      <label>Observação<input name="note"></label>
+      <button class="primary wide" value="default">Adicionar</button>
     </form>
-  </section>
+  </dialog>
 
-  <div id="list"></div>
-</main>
-<footer>Dados salvos localmente no navegador.</footer>
-<script src="app.js"></script>
+  <footer>Os dados ficam somente neste aparelho. Faça backups regularmente.</footer>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,111 +1,42 @@
+const DEFAULT_ITEMS = [
+  ['Mercearia','Arroz Assaí 5 kg',1,27.99,'unit'],['Mercearia','Feijão 1 kg',2,17.98,'unit'],['Mercearia','Óleo de soja 900 ml',2,13.98,'unit'],['Mercearia','Maionese',1,10.99,'unit'],['Mercearia','Mostarda',1,5.99,'unit'],['Mercearia','Ketchup',1,7.99,'unit'],['Mercearia','Atum sólido',1,9.99,'unit'],['Mercearia','Miojo',1,2.19,'unit'],['Mercearia','Macarrão',1,3.99,'unit'],['Mercearia','Molho de tomate',4,9.96,'unit'],['Mercearia','Papel toalha',1,8.99,'unit'],
+  ['Misturas','Carne bovina moída',1.5,52.5,'weight'],['Misturas','Carne bovina em cubos',1.5,67.5,'weight'],['Misturas','Bife bovino',1.5,72,'weight'],['Misturas','Filé de peito de frango',1.5,33,'weight'],['Misturas','Frango para estrogonofe',1,22,'weight'],['Misturas','Peito de frango inteiro',1.5,25.5,'weight'],['Misturas','Linguiça toscana',1,24,'weight'],['Misturas','Linguiça calabresa',0.8,20,'weight'],
+  ['Frios e Padaria','Mortadela',1,14.99,'weight'],['Frios e Padaria','Muçarela',1,39.99,'weight'],['Frios e Padaria','Presunto',1,24.99,'weight'],['Frios e Padaria','Requeijão pequeno',2,15.98,'unit'],['Frios e Padaria','Pão de forma',1,7.99,'unit'],
+  ['Hortifruti','Limão',1,7.99,'weight'],['Hortifruti','Laranja pera para suco',3,11.97,'weight'],
+  ['Laticínios','Leite 1 L',2,9.98,'unit'],
+  ['Higiene','Papel higiênico folha dupla',1,26.99,'unit'],['Higiene','Sabonete',1,3.49,'unit'],['Higiene','Desodorante',1,14.99,'unit'],['Higiene','Shampoo',1,18.99,'unit'],
+  ['Limpeza','Sabão em pó Tixan 1 kg',1,21.99,'unit'],['Limpeza','Detergente',1,2.99,'unit'],['Limpeza','Bombril',1,4.99,'unit'],['Limpeza','Desinfetante',1,8.99,'unit']
+].map((x,i)=>({id:`item-${i+1}`,category:x[0],name:x[1],quantity:x[2],estimated:x[3],type:x[4],purchased:false,unitPrice:0,weight:0,kgPrice:0,note:''}));
 
-const DEFAULT_ITEMS = [{"category": "Mercearia", "name": "Arroz Assaí 5 kg", "qty": 1, "unit": "un", "expected": 27.99}, {"category": "Mercearia", "name": "Feijão 1 kg", "qty": 2, "unit": "un", "expected": 17.98}, {"category": "Mercearia", "name": "Óleo de soja 900 ml", "qty": 2, "unit": "un", "expected": 13.98}, {"category": "Mercearia", "name": "Maionese", "qty": 1, "unit": "un", "expected": 10.99}, {"category": "Mercearia", "name": "Mostarda", "qty": 1, "unit": "un", "expected": 5.99}, {"category": "Mercearia", "name": "Ketchup", "qty": 1, "unit": "un", "expected": 7.99}, {"category": "Mercearia", "name": "Atum sólido", "qty": 1, "unit": "un", "expected": 9.99}, {"category": "Mercearia", "name": "Miojo", "qty": 1, "unit": "un", "expected": 2.19}, {"category": "Mercearia", "name": "Macarrão", "qty": 1, "unit": "un", "expected": 3.99}, {"category": "Mercearia", "name": "Molho de tomate", "qty": 4, "unit": "un", "expected": 9.96}, {"category": "Misturas", "name": "Carne bovina moída", "qty": 1.5, "unit": "kg", "expected": 49.35}, {"category": "Misturas", "name": "Carne bovina em cubos", "qty": 1.5, "unit": "kg", "expected": 59.85}, {"category": "Misturas", "name": "Bife bovino", "qty": 1.5, "unit": "kg", "expected": 64.35}, {"category": "Misturas", "name": "Filé de peito de frango", "qty": 1.5, "unit": "kg", "expected": 22.49}, {"category": "Misturas", "name": "Frango para estrogonofe", "qty": 1.0, "unit": "kg", "expected": 15.99}, {"category": "Misturas", "name": "Peito de frango inteiro", "qty": 1.5, "unit": "kg", "expected": 19.49}, {"category": "Misturas", "name": "Linguiça toscana", "qty": 1.0, "unit": "kg", "expected": 19.99}, {"category": "Misturas", "name": "Linguiça calabresa", "qty": 0.8, "unit": "kg", "expected": 18.39}, {"category": "Frios e Padaria", "name": "Mortadela", "qty": 1, "unit": "un", "expected": 14.99}, {"category": "Frios e Padaria", "name": "Muçarela", "qty": 1, "unit": "un", "expected": 39.99}, {"category": "Frios e Padaria", "name": "Presunto", "qty": 1, "unit": "un", "expected": 24.99}, {"category": "Frios e Padaria", "name": "Requeijão — pote pequeno", "qty": 2, "unit": "un", "expected": 15.98}, {"category": "Frios e Padaria", "name": "Pão de forma", "qty": 1, "unit": "un", "expected": 7.99}, {"category": "Hortifruti", "name": "Limão", "qty": 1, "unit": "kg", "expected": 7.99}, {"category": "Hortifruti", "name": "Laranja pera para suco", "qty": 3, "unit": "kg", "expected": 11.97}, {"category": "Laticínios", "name": "Leite", "qty": 2, "unit": "un", "expected": 9.98}, {"category": "Higiene", "name": "Papel higiênico folha dupla", "qty": 1, "unit": "pct", "expected": 26.99}, {"category": "Higiene", "name": "Papel toalha", "qty": 1, "unit": "pct", "expected": 8.99}, {"category": "Higiene", "name": "Sabonete", "qty": 1, "unit": "un", "expected": 3.49}, {"category": "Higiene", "name": "Desodorante", "qty": 1, "unit": "un", "expected": 14.99}, {"category": "Higiene", "name": "Shampoo", "qty": 1, "unit": "un", "expected": 18.99}, {"category": "Limpeza", "name": "Sabão em pó Tixan", "qty": 1, "unit": "un", "expected": 21.99}, {"category": "Limpeza", "name": "Detergente", "qty": 1, "unit": "un", "expected": 2.99}, {"category": "Limpeza", "name": "Bombril", "qty": 1, "unit": "un", "expected": 4.99}, {"category": "Limpeza", "name": "Desinfetante", "qty": 1, "unit": "un", "expected": 8.99}];
-const KEY = 'listaComprasAssaiV1';
-const BUDGET_KEY = 'listaComprasBudgetV1';
-
-let items = JSON.parse(localStorage.getItem(KEY) || 'null') || DEFAULT_ITEMS.map((x,i)=>({...x,id:Date.now()+i,paid:null,bought:false,note:''}));
-let budget = Number(localStorage.getItem(BUDGET_KEY) || 600);
-
-const brl = v => (Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const save = () => {
-  localStorage.setItem(KEY, JSON.stringify(items));
-  localStorage.setItem(BUDGET_KEY, String(budget));
-};
-
-function totals(){
-  const expected = items.reduce((s,i)=>s+(Number(i.expected)||0),0);
-  const paid = items.reduce((s,i)=>s+(Number(i.paid)||0),0);
-  return {expected,paid,balance:budget-paid};
-}
-
-function render(){
-  const {expected,paid,balance}=totals();
-  document.querySelector('#budget').textContent=brl(budget);
-  document.querySelector('#expected').textContent=brl(expected);
-  document.querySelector('#paid').textContent=brl(paid);
-  document.querySelector('#balance').textContent=brl(balance);
-  document.querySelector('#progress').style.width=Math.min(100, budget? paid/budget*100:0)+'%';
-
-  const root=document.querySelector('#list');
-  root.innerHTML='';
-  const cats=[...new Set(items.map(i=>i.category))];
-  cats.forEach(cat=>{
-    const sec=document.createElement('section');
-    sec.className='category';
-    sec.innerHTML=`<h2>${cat}</h2>`;
-    items.filter(i=>i.category===cat).forEach(i=>{
-      const row=document.createElement('div');
-      row.className='item'+(i.bought?' done':'');
-      row.innerHTML=`
-        <input type="checkbox" ${i.bought?'checked':''} aria-label="Comprado">
-        <div>
-          <div class="name">${i.name}</div>
-          <div class="meta">${i.qty} ${i.unit} · previsto ${brl(i.expected)}</div>
-        </div>
-        <div class="money"><label>Preço pago</label><input type="number" min="0" step="0.01" value="${i.paid??''}" placeholder="0,00"></div>
-        <button class="danger">Excluir</button>
-        <div class="note"><input type="text" value="${i.note||''}" placeholder="Observação"></div>`;
-      const [check]=row.querySelectorAll('input[type=checkbox]');
-      const paidInput=row.querySelector('input[type=number]');
-      const noteInput=row.querySelector('input[type=text]');
-      check.onchange=e=>{i.bought=e.target.checked;save();render();};
-      paidInput.oninput=e=>{i.paid=e.target.value===''?null:Number(e.target.value);save();renderDashboardOnly();};
-      noteInput.oninput=e=>{i.note=e.target.value;save();};
-      row.querySelector('button').onclick=()=>{items=items.filter(x=>x.id!==i.id);save();render();};
-      sec.appendChild(row);
-    });
-    root.appendChild(sec);
-  });
-}
-
-function renderDashboardOnly(){
-  const {expected,paid,balance}=totals();
-  document.querySelector('#expected').textContent=brl(expected);
-  document.querySelector('#paid').textContent=brl(paid);
-  document.querySelector('#balance').textContent=brl(balance);
-  document.querySelector('#progress').style.width=Math.min(100, budget? paid/budget*100:0)+'%';
-}
-
-document.querySelector('#budgetBtn').onclick=()=>{
-  const v=prompt('Informe o orçamento mensal:',budget);
-  if(v!==null && !isNaN(Number(v))){budget=Number(v);save();render();}
-};
-document.querySelector('#resetBtn').onclick=()=>{
-  if(confirm('Limpar preços pagos e marcações de compra?')){
-    items=items.map(i=>({...i,paid:null,bought:false,note:''}));save();render();
-  }
-};
-document.querySelector('#restoreBtn').onclick=()=>{
-  if(confirm('Restaurar a lista padrão? Itens adicionados serão removidos.')){
-    items=DEFAULT_ITEMS.map((x,i)=>({...x,id:Date.now()+i,paid:null,bought:false,note:''}));save();render();
-  }
-};
-document.querySelector('#exportBtn').onclick=()=>{
-  const data={budget,items,exportedAt:new Date().toISOString()};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download='backup-lista-compras.json';a.click();
-  URL.revokeObjectURL(a.href);
-};
-document.querySelector('#importInput').onchange=async e=>{
-  const file=e.target.files[0]; if(!file)return;
-  try{
-    const data=JSON.parse(await file.text());
-    if(!Array.isArray(data.items))throw new Error();
-    items=data.items; budget=Number(data.budget)||600;save();render();
-  }catch{alert('Arquivo de backup inválido.');}
-  e.target.value='';
-};
-document.querySelector('#addForm').onsubmit=e=>{
-  e.preventDefault();
-  const fd=new FormData(e.target);
-  items.push({
-    id:Date.now(),name:fd.get('name').trim(),category:fd.get('category').trim()||'Outros',
-    qty:Number(fd.get('qty'))||1,unit:fd.get('unit')||'un',expected:Number(fd.get('expected'))||0,
-    paid:null,bought:false,note:''
-  });
-  save();e.target.reset();render();
-};
-
-if('serviceWorker' in navigator) navigator.serviceWorker.register('./service-worker.js');
+const COLORS=['#e3f2ea','#fff0dc','#e8ecff','#f7e8f1','#e7f4f6','#f4eddf','#edf0e5'];
+const STORAGE='minha-compra-v2';
+const $=s=>document.querySelector(s); const money=n=>(Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=v=>{if(typeof v==='number')return Number.isFinite(v)?v:0;let s=String(v??'').trim().replace(/R\$|\s/g,'');if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');return Number(s)||0};
+const safe=s=>String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+let state=load();
+function load(){try{const x=JSON.parse(localStorage.getItem(STORAGE));if(x&&Array.isArray(x.items))return normalizeState(x)}catch{}return {budget:600,items:structuredClone(DEFAULT_ITEMS)}}
+function normalizeState(x){return{budget:num(x.budget)||600,items:x.items.map((i,n)=>({id:String(i.id||`import-${Date.now()}-${n}`),category:String(i.category||'Outros'),name:String(i.name||i.item||'Item'),quantity:num(i.quantity??i.quantidade)||1,estimated:num(i.estimated??i.precoPrevisto),type:(i.type||i.tipo)==='weight'||String(i.type||i.tipo).toLowerCase()==='peso'?'weight':'unit',purchased:Boolean(i.purchased??i.comprado),unitPrice:num(i.unitPrice??i.valorUnitario),weight:num(i.weight??i.peso),kgPrice:num(i.kgPrice??i.valorKg),note:String(i.note??i.observacao??'')}))}}
+function save(){localStorage.setItem(STORAGE,JSON.stringify(state))}
+function paidFor(i){return i.type==='weight'?num(i.weight)*num(i.kgPrice):num(i.quantity)*num(i.unitPrice)}
+function field(label,key,value,opts=''){return `<div class="field"><label>${label}</label><input data-key="${key}" value="${value||''}" inputmode="decimal" ${opts}></div>`}
+function render(){const q=$('#search').value.trim().toLowerCase();const groups={};state.items.filter(i=>!q||`${i.name} ${i.category}`.toLowerCase().includes(q)).forEach(i=>(groups[i.category]??=[]).push(i));$('#list').innerHTML=Object.entries(groups).map(([cat,items],ci)=>`<section class="category" style="--cat:${COLORS[ci%COLORS.length]}"><h2>${safe(cat)} <small>(${items.length})</small></h2>${items.map(i=>{const p=paidFor(i);return `<article class="item ${i.purchased?'done':''}" data-id="${safe(i.id)}"><input class="check" type="checkbox" ${i.purchased?'checked':''} aria-label="Marcar ${safe(i.name)} como comprado"><div class="item-name"><strong>${safe(i.name)}</strong><small>${i.type==='weight'?'Compra por peso':'Compra por unidade'}${i.note?` · ${safe(i.note)}`:''}</small></div>${field(i.type==='weight'?'Qtd. prevista (kg)':'Quantidade','quantity',i.quantity)}${field('Preço previsto (R$)','estimated',i.estimated)}${i.type==='weight'?field('Peso comprado (kg)','weight',i.weight)+field('Valor por kg (R$)','kgPrice',i.kgPrice):field('Valor unitário (R$)','unitPrice',i.unitPrice)}<div class="field paid-field"><label>Preço pago</label><input class="calculated" value="${p.toFixed(2).replace('.',',')}" readonly aria-label="Preço pago calculado"></div><button class="delete" aria-label="Excluir ${safe(i.name)}">×</button></article>`}).join('')}</section>`).join('')||'<p>Nenhum item encontrado.</p>';$('#budget').value=state.budget.toFixed(2).replace('.',',');updateSummary();refreshCategories()}
+function updateSummary(){const estimated=state.items.reduce((s,i)=>s+num(i.estimated),0),paid=state.items.reduce((s,i)=>s+paidFor(i),0),balance=state.budget-paid,pct=state.budget?paid/state.budget*100:0;$('#estimated').textContent=money(estimated);$('#paid').textContent=money(paid);$('#balance').textContent=money(balance);$('#balance').style.color=balance<0?'#b23a32':'';$('#progressText').textContent=`${Math.round(pct)}%`;$('#progressBar').style.width=`${Math.min(pct,100)}%`;$('#progressBar').style.background=pct>100?'#b23a32':pct>80?'#f08b3e':'#176b52'}
+function refreshCategories(){const cats=[...new Set(state.items.map(i=>i.category))];$('#categories').innerHTML=cats.map(c=>`<option value="${safe(c)}">`).join('')}
+$('#list').addEventListener('change',e=>{const row=e.target.closest('.item');if(!row)return;const i=state.items.find(x=>x.id===row.dataset.id);if(!i)return;if(e.target.classList.contains('check'))i.purchased=e.target.checked;else if(e.target.dataset.key)i[e.target.dataset.key]=num(e.target.value);save();render()});
+$('#list').addEventListener('click',e=>{if(!e.target.classList.contains('delete'))return;const row=e.target.closest('.item');const i=state.items.find(x=>x.id===row.dataset.id);if(confirm(`Excluir “${i.name}”?`)){state.items=state.items.filter(x=>x.id!==i.id);save();render()}});
+$('#budget').addEventListener('change',e=>{state.budget=num(e.target.value);save();render()});$('#search').addEventListener('input',render);
+$('#addBtn').onclick=()=>$('#itemDialog').showModal();$('#closeDialog').onclick=()=>$('#itemDialog').close();
+$('#itemForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));state.items.push({id:`item-${Date.now()}`,name:d.name.trim(),category:d.category.trim(),type:d.type,quantity:num(d.quantity)||1,estimated:num(d.estimated),purchased:false,unitPrice:0,weight:0,kgPrice:0,note:d.note.trim()});save();e.target.reset();$('#itemDialog').close();render()});
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#backupBtn').onclick=()=>download(`backup-minha-compra-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({app:'Minha Compra',version:2,exportedAt:new Date().toISOString(),...state},null,2),'application/json');
+$('#sampleBtn').onclick=()=>download('modelo-lista-compras.csv','categoria;item;tipo;quantidade;preco_previsto;observacao\nMercearia;Arroz 5 kg;unidade;1;29,90;Marca preferida\nHortifruti;Banana;peso;1,5;10,00;\n','text/csv;charset=utf-8');
+function parseCSV(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/).filter(Boolean);if(lines.length<2)throw Error('O CSV está vazio.');const delim=lines[0].split(';').length>=lines[0].split(',').length?';':',';const cells=line=>{let a=[],v='',quote=false;for(let p=0;p<line.length;p++){const c=line[p];if(c==='"'&&line[p+1]==='"'){v+='"';p++}else if(c==='"')quote=!quote;else if(c===delim&&!quote){a.push(v.trim());v=''}else v+=c}a.push(v.trim());return a};const h=cells(lines.shift()).map(x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'));return lines.map((l,n)=>{const r=Object.fromEntries(h.map((k,j)=>[k,cells(l)[j]??'']));return{category:r.categoria||r.category||'Outros',name:r.item||r.produto||r.name||`Item ${n+1}`,type:/peso|weight|kg/i.test(r.tipo||r.type)?'weight':'unit',quantity:num(r.quantidade||r.quantity)||1,estimated:num(r.preco_previsto||r.valor_previsto||r.estimated),note:r.observacao||r.note||''}})}
+async function importList(file){const text=await file.text();let raw;if(file.name.toLowerCase().endsWith('.csv'))raw=parseCSV(text);else{const parsed=JSON.parse(text);raw=Array.isArray(parsed)?parsed:parsed.items;if(!Array.isArray(raw))throw Error('JSON deve conter uma lista ou o campo "items".')}const next=normalizeState({budget:state.budget,items:raw});if(!next.items.length)throw Error('Nenhum item válido encontrado.');if(confirm(`Importar ${next.items.length} itens e substituir a lista atual?`)){state.items=next.items;save();render();show(`Lista importada: ${next.items.length} itens.`)}}
+function show(t,error=false){$('#message').textContent=t;$('#message').className=`message${error?' error':''}`}
+$('#listImport').onchange=async e=>{try{await importList(e.target.files[0])}catch(err){show(`Não foi possível importar: ${err.message}`,true)}e.target.value=''};
+$('#backupImport').onchange=async e=>{try{const b=JSON.parse(await e.target.files[0].text());if(!Array.isArray(b.items))throw Error('Backup inválido.');if(confirm('Restaurar este backup completo?')){state=normalizeState(b);save();render();show('Backup restaurado com sucesso.')}}catch(err){show(err.message,true)}e.target.value=''};
+$('#newMonthBtn').onclick=()=>{if(confirm('Iniciar nova compra? Os preços pagos e marcações serão zerados.')){state.items.forEach(i=>Object.assign(i,{purchased:false,unitPrice:0,weight:0,kgPrice:0}));save();render();show('Nova compra iniciada.')}};
+$('#restoreBtn').onclick=()=>{if(confirm('Substituir a lista atual pela lista padrão?')){state.items=structuredClone(DEFAULT_ITEMS);save();render();show('Lista padrão restaurada.')}};
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('#installBtn').classList.remove('hidden')});$('#installBtn').onclick=async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#installBtn').classList.add('hidden')}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 render();
